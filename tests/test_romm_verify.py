@@ -33,6 +33,7 @@ def test_verify_is_a_romm_roms_action():
     assert actions["verify"] == "get_rom_checksum_verdicts"
 
 
+@pytest.mark.spec("CONN-ROM-MANAGER-COMPETENCY-OPERATIONS-R001")
 def test_verify_returns_a_verdict_per_rom():
     out = _Client(ROMS).get_rom_checksum_verdicts(reference=REFERENCE)
     by_id = {v["rom_id"]: v for v in out["verdicts"]}
