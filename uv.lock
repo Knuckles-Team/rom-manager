@@ -1377,7 +1377,7 @@ wheels = [
 
 [[package]]
 name = "rom-manager"
-version = "3.3.12"
+version = "3.3.13"
 source = { editable = "." }
 dependencies = [
     { name = "python-dotenv" },

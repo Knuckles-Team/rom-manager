@@ -1425,6 +1425,17 @@ CONTRACTS = (
                 ),
             ),
             ToolStep(
+                "romm_get_rom_checksum_verdicts",
+                params=("limit", "platform_ids", "reference", "rom_ids"),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        "ACCESS_DENIED", "the credential lacks access to the operation"
+                    ),
+                    Refusal("NOT_FOUND", "the requested record does not exist"),
+                ),
+            ),
+            ToolStep(
                 "romm_get_rom_content",
                 params=(
                     "dest",
@@ -2328,6 +2339,7 @@ LINKS = (
             "romm_get_rom",
             "romm_get_rom_by_hash",
             "romm_get_rom_by_metadata_provider",
+            "romm_get_rom_checksum_verdicts",
             "romm_get_rom_content",
             "romm_get_rom_filters",
             "romm_get_rom_identifiers",

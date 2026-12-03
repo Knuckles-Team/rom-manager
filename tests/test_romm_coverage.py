@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from rom_manager.romm.api import RommApi
-from rom_manager.romm.tool_table import ROMM_TOOLS
+from rom_manager.romm.tool_table import DERIVED_METHODS, ROMM_TOOLS
 
 SPEC_PATH = (
     Path(__file__).resolve().parents[1] / "rom_manager" / "romm" / "openapi.json"
@@ -48,7 +48,8 @@ def test_action_count_matches_spec_operations():
     """Full parity: one (tool, action) per RomM operation, no duplicates."""
     methods = [m for _n, _t, _s, actions in ROMM_TOOLS for m in actions.values()]
     assert len(methods) == len(set(methods)), "duplicate method mapping detected"
-    assert len(methods) == _operation_count() == 126
+    vendor = [m for m in methods if m not in DERIVED_METHODS]
+    assert len(vendor) == _operation_count() == 126
 
 
 @pytest.mark.concept("RO-OS.state.api-base-one-mixin")

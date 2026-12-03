@@ -9,6 +9,55 @@ from typing import Any
 from rom_manager.romm.api.api_client_base import RommApiBase
 
 
+HASH_FIELDS = ("crc_hash", "md5_hash", "sha1_hash")
+
+
+def _rom_items(page: Any) -> list[dict]:
+    """The ROM records of a list response (a bare list or an ``items`` page)."""
+    if isinstance(page, dict):
+        page = page.get("items", [])
+    return [r for r in page or [] if isinstance(r, dict)]
+
+
+def _rom_hashes(rom: dict) -> dict[str, str]:
+    """Every checksum RomM reports for a ROM, from the ROM and its files, lower-cased."""
+    found: dict[str, str] = {}
+    records = [rom, *[f for f in rom.get("files") or [] if isinstance(f, dict)]]
+    for record in records:
+        for field in HASH_FIELDS:
+            value = record.get(field)
+            if value and field not in found:
+                found[field] = str(value).lower()
+    return found
+
+
+def rom_verdict(rom: dict, reference: dict[str, Any] | None) -> dict[str, Any]:
+    """Compare one ROM's checksums with its reference entry.
+
+    Verdicts: ``match`` (every reference checksum equals the stored one),
+    ``mismatch`` (at least one differs or is missing from the ROM) and
+    ``unverified`` (the reference set holds no entry for the ROM).
+    """
+    verdict: dict[str, Any] = {"rom_id": rom.get("id"), "name": rom.get("name")}
+    if not reference:
+        return {**verdict, "verdict": "unverified", "mismatches": {}}
+    stored = _rom_hashes(rom)
+    mismatches = {
+        field: {"expected": str(reference[field]).lower(), "actual": stored.get(field)}
+        for field in HASH_FIELDS
+        if reference.get(field) and stored.get(field) != str(reference[field]).lower()
+    }
+    checked = [f for f in HASH_FIELDS if reference.get(f)]
+    if not checked:
+        return {**verdict, "verdict": "unverified", "mismatches": {}}
+    return {
+        **verdict,
+        "verdict": "mismatch" if mismatches else "match",
+        "checked": checked,
+        "mismatches": mismatches,
+    }
+
+
 class RommApiRoms(RommApiBase):
     def list_roms(
         self,
@@ -88,6 +137,37 @@ class RommApiRoms(RommApiBase):
         }
         params = {**{k: v for k, v in named.items() if v is not None}, **provider_ids}
         return self._get("/api/roms/by-metadata-provider", params=params)
+
+    def get_rom_checksum_verdicts(
+        self,
+        reference: dict[str, dict[str, Any]],
+        rom_ids: list[int] | None = None,
+        platform_ids: list[int] | int | None = None,
+        limit: int | None = None,
+    ) -> Any:
+        """Return a checksum verdict per ROM against a reference set.
+
+        ``reference`` maps a ROM id (as a string) or a ROM name to the expected
+        ``crc_hash`` / ``md5_hash`` / ``sha1_hash``. The ROMs checked are
+        ``rom_ids``, or every ROM of ``platform_ids`` (optionally capped by
+        ``limit``), or the whole library. Read-only.
+        """
+        if rom_ids:
+            roms = [self.get_rom(rom_id) for rom_id in rom_ids]
+        else:
+            roms = _rom_items(self.list_roms(platform_ids=platform_ids, limit=limit))
+        verdicts = [
+            rom_verdict(
+                rom,
+                reference.get(str(rom.get("id"))) or reference.get(rom.get("name")),
+            )
+            for rom in roms
+            if isinstance(rom, dict)
+        ]
+        counts: dict[str, int] = {}
+        for item in verdicts:
+            counts[item["verdict"]] = counts.get(item["verdict"], 0) + 1
+        return {"total": len(verdicts), "counts": counts, "verdicts": verdicts}
 
     def get_rom_filters(self) -> Any:
         """Get the available filter values for the ROM collection."""

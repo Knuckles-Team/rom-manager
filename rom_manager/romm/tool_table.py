@@ -4,6 +4,10 @@ Each resource group maps command names to :class:`RommApi` methods, so the comma
 reaches every RomM operation. The MCP server exposes the same methods as one typed tool each.
 """
 
+# Actions that are derived from API reads rather than one vendor operation each. The
+# parity guard counts only the vendor operations, so these are listed here.
+DERIVED_METHODS: frozenset[str] = frozenset({"get_rom_checksum_verdicts"})
+
 # Each entry: (tool_name, tag, summary, {action: RommApi method name}). Every RomM
 # operation is reachable through exactly one (tool, action) pair.
 ROMM_TOOLS: list[tuple[str, str, str, dict[str, str]]] = [
@@ -34,6 +38,7 @@ ROMM_TOOLS: list[tuple[str, str, str, dict[str, str]]] = [
             "update_note": "update_rom_note",
             "delete_note": "delete_rom_note",
             "update_props": "update_rom_user",
+            "verify": "get_rom_checksum_verdicts",
         },
     ),
     (

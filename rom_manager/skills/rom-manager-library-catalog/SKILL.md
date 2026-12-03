@@ -98,21 +98,22 @@ Each workflow is a tool-use contract in the connector ontology. Run the steps in
 2. `romm_get_rom` (`id`) - Run romm get rom.
 3. `romm_get_rom_by_hash` (`crc_hash`, `md5_hash`, `ra_hash`, `sha1_hash`) - Run romm get rom by hash.
 4. `romm_get_rom_by_metadata_provider` (`flashpoint_id`, `hasheous_id`, `igdb_id`, `launchbox_id`, `moby_id`, `params_json`, `ra_id`, `ss_id`, `tgdb_id`) - Run romm get rom by metadata provider.
-5. `romm_get_rom_content` (`dest`, `file_ids`, `file_name`, `id`) - Run romm get rom content.
-6. `romm_get_rom_filters` (no parameters) - Run romm get rom filters.
-7. `romm_get_rom_identifiers` (no parameters) - Run romm get rom identifiers.
-8. `romm_get_romfile` (`id`) - Run romm get romfile.
-9. `romm_get_romfile_content` (`dest`, `file_name`, `id`) - Run romm get romfile content.
-10. `romm_head_rom_content` (`file_ids`, `file_name`, `id`) - Run romm head rom content.
-11. `romm_list_roms` (`collection_id`, `favorite`, `limit`, `offset`, `order_by`, `order_dir`, `params_json`, `platform_ids`, `search_term`) - Run romm list roms.
-12. `romm_search_cover` (`search_term`) - Run romm search cover.
-13. `romm_search_roms` (`rom_id`, `search_by`, `search_term`) - Run romm search roms.
-14. `romm_add_rom` (`file_path`, `filename`, `platform`) - Run romm add rom.
-15. `romm_add_rom_manuals` (`file_path`, `filename`, `id`) - Run romm add rom manuals.
-16. `romm_update_rom` (`data`, `id`, `remove_cover`, `unmatch_metadata`) - Run romm update rom.
-17. `romm_update_rom_user` (`id`, `params_json`) - Run romm update rom user.
-18. `romm_delete_rom_manuals` (`confirm`, `id`) - Run romm delete rom manuals. (destructive: ask the operator first)
-19. `romm_delete_roms` (`confirm`, `delete_from_fs`, `roms`) - Run romm delete roms. (destructive: ask the operator first)
+5. `romm_get_rom_checksum_verdicts` (`limit`, `platform_ids`, `reference`, `rom_ids`) - Run romm get rom checksum verdicts.
+6. `romm_get_rom_content` (`dest`, `file_ids`, `file_name`, `id`) - Run romm get rom content.
+7. `romm_get_rom_filters` (no parameters) - Run romm get rom filters.
+8. `romm_get_rom_identifiers` (no parameters) - Run romm get rom identifiers.
+9. `romm_get_romfile` (`id`) - Run romm get romfile.
+10. `romm_get_romfile_content` (`dest`, `file_name`, `id`) - Run romm get romfile content.
+11. `romm_head_rom_content` (`file_ids`, `file_name`, `id`) - Run romm head rom content.
+12. `romm_list_roms` (`collection_id`, `favorite`, `limit`, `offset`, `order_by`, `order_dir`, `params_json`, `platform_ids`, `search_term`) - Run romm list roms.
+13. `romm_search_cover` (`search_term`) - Run romm search cover.
+14. `romm_search_roms` (`rom_id`, `search_by`, `search_term`) - Run romm search roms.
+15. `romm_add_rom` (`file_path`, `filename`, `platform`) - Run romm add rom.
+16. `romm_add_rom_manuals` (`file_path`, `filename`, `id`) - Run romm add rom manuals.
+17. `romm_update_rom` (`data`, `id`, `remove_cover`, `unmatch_metadata`) - Run romm update rom.
+18. `romm_update_rom_user` (`id`, `params_json`) - Run romm update rom user.
+19. `romm_delete_rom_manuals` (`confirm`, `id`) - Run romm delete rom manuals. (destructive: ask the operator first)
+20. `romm_delete_roms` (`confirm`, `delete_from_fs`, `roms`) - Run romm delete roms. (destructive: ask the operator first)
 
 ## Guardrails
 
