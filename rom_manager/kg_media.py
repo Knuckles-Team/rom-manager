@@ -21,16 +21,17 @@ from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
-    IngestBinding,
     IngestError,
     KnowledgeIngest,
     MediaAsset,
     current_ingest,
 )
 
+from rom_manager.kg_ingest import CONTRACT
+
 logger = logging.getLogger("rom_manager.kg.media")
 
-_BINDING = IngestBinding(connector="rom-manager-mcp", stream="rom")
+_BINDING = CONTRACT.bind("rom-manager-mcp", "rom")
 
 
 async def _store(

@@ -12,8 +12,9 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from scion_sdk.ingest import KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, KnowledgeIngest
 
+from rom_manager.kg_ingest import CONTRACT
 from rom_manager.kg_media import ingest_cover, ingest_rom_file
 
 
@@ -21,6 +22,9 @@ class _FakeTransport:
     def __init__(self) -> None:
         self.stored_blobs: list[bytes] = []
         self.requests: list[Any] = []
+
+    async def accepted_contract(self, _connector: str) -> AcceptedContract:
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, _connector: str, _stream: str) -> Any:
         return SimpleNamespace(
