@@ -9,6 +9,7 @@ The `rom-manager-mcp` server serves its packaged skills, prompts and ontology to
 ## Delivery mapping
 
 Component: rom-manager connector
+Part: conn.media.rom-manager — rom-manager
 
 Code: ../../rom_manager/__init__.py
 

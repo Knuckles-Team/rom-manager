@@ -9,6 +9,7 @@ The engine and arbora list a connector's tools and ingest under its fleet name. 
 ## Delivery mapping
 
 Component: rom-manager connector
+Part: conn.media.rom-manager — rom-manager
 
 Code: ../../rom_manager/__init__.py
 

@@ -13,6 +13,7 @@ No local spec owns connector operations that competency questions need. This spe
 ## Delivery mapping
 
 Component: rom-manager connector
+Part: conn.media.rom-manager — rom-manager
 
 Code: ../../rom_manager/__init__.py
 
