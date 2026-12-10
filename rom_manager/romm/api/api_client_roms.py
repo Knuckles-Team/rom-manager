@@ -8,7 +8,6 @@ from typing import Any
 
 from rom_manager.romm.api.api_client_base import RommApiBase
 
-
 HASH_FIELDS = ("crc_hash", "md5_hash", "sha1_hash")
 
 

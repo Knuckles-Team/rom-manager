@@ -20,9 +20,9 @@ from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Entity,
     EntityRef,
-    ContractSource,
     IngestError,
     KnowledgeIngest,
     Relationship,
