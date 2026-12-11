@@ -230,10 +230,10 @@ ROMM_TOOLS: list[tuple[str, str, str, dict[str, str]]] = [
             "login": "login",
             "login_openid": "login_via_openid",
             "logout": "logout",
-            "token": "create_token",  # nosec B105 - action->method name, not a secret
+            "token": "create_token",
             "oauth_openid": "oauth_openid",
-            "forgot_password": "forgot_password",  # nosec B105 - action name, not a secret
-            "reset_password": "reset_password",  # nosec B105 - action name, not a secret
+            "forgot_password": "forgot_password",
+            "reset_password": "reset_password",
         },
     ),
 ]

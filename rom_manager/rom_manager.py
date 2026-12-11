@@ -27,7 +27,7 @@ from rom_manager.archives import ARCHIVE_FORMATS
 from rom_manager.conversion import Converter
 
 # Re-exported for backwards compatibility (was a module-level import here).
-from rom_manager.game_codes import psx_codes  # noqa: F401,E402
+from rom_manager.game_codes import psx_codes as psx_codes
 from rom_manager.naming import map_game_code_name
 from rom_manager.version import __author__, __credits__, __version__
 
