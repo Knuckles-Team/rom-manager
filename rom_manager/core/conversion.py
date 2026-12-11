@@ -32,14 +32,14 @@ def run_command(command, verbose=False, logger=None) -> None:
         result: subprocess.CompletedProcess
         if verbose is False:
             with open(os.devnull, "wb") as devnull:
-                result = subprocess.run(  # nosec B603 - fixed external ROM tool argv, shell=False
+                result = subprocess.run(  # fixed external ROM tool argv, shell=False
                     command,
                     stdout=devnull,
                     stderr=devnull,
                     check=True,
                 )
         else:
-            result = subprocess.run(  # nosec B603 - fixed external ROM tool argv, shell=False
+            result = subprocess.run(  # fixed external ROM tool argv, shell=False
                 command,
                 capture_output=True,
                 text=True,
