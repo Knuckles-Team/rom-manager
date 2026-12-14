@@ -25,6 +25,14 @@ SOURCES = (
             "params_style": "args",
         },
         records_path="items",
+        edges=[
+            {
+                "relationship": "hasLinkKey",
+                "target_field": "MediaLinkKey",
+                "contract": "media-library-link",
+                "role": "peer",
+            },
+        ],
         server="rom-manager-mcp",
         text_field="summary",
         title_field="name",

@@ -6,6 +6,7 @@ manuals, and per-ROM notes/user-properties.
 
 from typing import Any
 
+from rom_manager.media_link import with_media_link_keys
 from rom_manager.romm.api.api_client_base import RommApiBase
 
 HASH_FIELDS = ("crc_hash", "md5_hash", "sha1_hash")
@@ -87,7 +88,7 @@ class RommApiRoms(RommApiBase):
             "offset": offset,
         }
         params = {**{k: v for k, v in named.items() if v is not None}, **filters}
-        return self._get("/api/roms", params=params)
+        return with_media_link_keys(self._get("/api/roms", params=params))
 
     def get_rom(self, id: int) -> Any:
         """Get a single ROM by id."""

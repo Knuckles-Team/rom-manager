@@ -112,3 +112,17 @@
 # ontology-codemod R3
 <https://knuckles-team.github.io/ontology/connector/rom-manager#GameCollection> rdfs:subClassOf <https://knuckles-team.github.io/ontology/core#Collection> .
 <https://knuckles-team.github.io/ontology/connector/rom-manager#Firmware> rdfs:subClassOf <https://knuckles-team.github.io/ontology/core#Artifact> .
+
+:LinkKey a owl:Class ;
+    rdfs:label "link key" ;
+    rdfs:comment "The shared key node of a cross-connector join; two records that reach the same key are the same thing." ;
+    rdfs:subClassOf core:Concept .
+
+:hasLinkKey a owl:ObjectProperty ;
+    rdfs:label "has link key" ;
+    rdfs:comment """Links a Game to the shared media-item key node of the media-library-link
+contract: the key of its kind, normalized title and release year. A library that holds the same
+game reaches the same key node.""" ;
+    rdfs:subPropertyOf core:sameMediaItem ;
+    rdfs:domain core:Game ;
+    rdfs:range :LinkKey .
