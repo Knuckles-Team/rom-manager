@@ -98,3 +98,5 @@ The join properties the ontology declares for this question:
 The join properties the ontology declares for this question:
 
 - `:inCollection` joins `:Game` onto `:GameCollection`.
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-ROM-MANAGER-CONNECTOR-CONTENT-R007; it resolves against pipelines' main when its hosting PR merges).
