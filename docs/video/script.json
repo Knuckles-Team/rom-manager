@@ -1,0 +1,47 @@
+{
+  "topic": "rom-manager — reference-set verification",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "Real conversion pipeline: parallel extract → rename → convert (CHD/RVZ) → cleanup."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "rom-manager serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Each is enabled unless its <DOMAIN>TOOL toggle is set false; MCP_TOOL_MODE selects the surface (condensed default · verbose 1:1 · both)."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "False to omit that tool from the registered surface."
+    },
+    {
+      "beat": "connect",
+      "source": "README.md",
+      "text": "Scion SDK core dependency (medulla[full])."
+    },
+    {
+      "beat": "use",
+      "source": "README.md",
+      "text": "Copy .env.example to .env to override."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "The same rom-manager command manages a running RomM server."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "The table below is auto-generated from the MCP server — do not edit by hand."
+    }
+  ]
+}
