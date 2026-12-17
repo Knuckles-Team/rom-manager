@@ -72,3 +72,33 @@ references only.
 5. Confirm traces arrive under the expected opaque tenant/run identifiers and
    contain no captured content.
 6. Record only sanitized pass/fail evidence and version identifiers.
+
+## Conversion settings
+
+The local conversion pipeline needs no service URL or credentials.
+
+| Variable | Default | Meaning |
+|----------|---------|---------|
+| `ROM_DIRECTORY` | current directory | Directory of ROMs to process when none is given |
+| `ROM_ISO_TYPE` | `chd` | Conversion target: `chd` (`chdman`) or `rvz` (`dolphin-tool`) |
+| `ROM_VERBOSE` | `False` | Verbose conversion output |
+| `ROM_FORCE` | `False` | Overwrite existing converted files |
+
+CPU count and "delete originals" are CLI flags (`--cpu-count`, `--delete`) and
+MCP action parameters (`cpu_count`, `clean_origin_files`), not environment
+variables.
+
+## RomM library settings
+
+Needed only for the RomM commands and `romm_*` tools.
+
+| Variable | Default | Meaning |
+|----------|---------|---------|
+| `ROMM_URL` | _(required)_ | Base URL of the RomM instance (`ROMM_HOST` is read as an alias) |
+| `ROMM_USERNAME` / `ROMM_PASSWORD` | _(unset)_ | Basic or OAuth password-grant credentials |
+| `ROMM_TOKEN` | _(unset)_ | Pre-minted bearer token; takes precedence over username and password |
+| `ROMM_AUTH_MODE` | `basic` | `basic` (no expiry) or `oauth` (password grant, refreshed automatically after a 401) |
+| `ROMM_SCOPES` | RomM read and write set | Space-separated OAuth scopes requested when minting a token |
+| `ROMM_TLS_PROFILE` | _(unset)_ | Named TLS profile for private PKI, mTLS or proxy policy; verification is mandatory |
+| `AUDIENCE` | `ROMM_URL` | Token-exchange audience, used only when OIDC delegation (RFC 8693) is enabled and no `ROMM_TOKEN` is set |
+| `DELEGATED_SCOPES` | `roms.read` | Scopes requested for the delegated token |
