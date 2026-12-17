@@ -2551,3 +2551,11 @@ ROLES = (
         ),
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "rom_ingest_collections": "write",
+    "rom_ingest_platforms": "write",
+    "rom_ingest_roms": "write",
+}

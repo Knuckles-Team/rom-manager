@@ -15,3 +15,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T009 [US1] CONN-ROM-MANAGER-CONNECTOR-CONTENT-R009 Library curator agent.
 - [ ] T010 [US1] CONN-ROM-MANAGER-CONNECTOR-CONTENT-R010 Platform administrator agent: keep RomM healthy: configuration, exclusions and background tasks.
 - [ ] T011 [US1] CONN-ROM-MANAGER-CONNECTOR-CONTENT-R011 Player support agent: help players with saves, states, devices and accounts without losing data.
+- [ ] T012 [US1] CONN-ROM-MANAGER-CONNECTOR-CONTENT-R012 Every hand-written tool states its effect: read, write or destructive.
