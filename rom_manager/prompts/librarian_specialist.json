@@ -248,7 +248,13 @@
         "romm_delete_user",
         "romm_reset_password",
         "romm_create_invite_link",
-        "romm_register_user_from_invite"
+        "romm_register_user_from_invite",
+        "romm_add_user",
+        "romm_create_token",
+        "romm_forgot_password",
+        "romm_run_all_tasks",
+        "romm_run_task",
+        "romm_update_user"
       ],
       "never": [
         "Delete ROMs, saves, states or firmware without operator approval.",

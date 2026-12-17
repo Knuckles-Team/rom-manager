@@ -43,7 +43,9 @@
     },
     "guardrails": {
       "approval_required": [
-        "romm_delete_exclusion"
+        "romm_delete_exclusion",
+        "romm_run_all_tasks",
+        "romm_run_task"
       ],
       "never": [
         "Delete ROMs, saves, states or firmware without operator approval.",
