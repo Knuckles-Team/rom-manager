@@ -167,6 +167,12 @@ None. The constitution check passed.
 
 - `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R001`: `rom-manager` in `pyproject.toml` runs `rom_manager.rom_manager:rom_manager`, which builds the server from the `scion_sdk.connector` entry point `rom_manager:connector` (`rom_manager/__init__.py:47`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
 - `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R002`: the ontology loader reads `rom_manager/ontology/` at server start; the engine imports the served pack and finds no redeclared core term.
+- `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `rom_manager/prompts/librarian_specialist.json` served by the SDK from the package.
+- `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `rom_manager/prompts/rom-manager-catalog-publisher.json` served by the SDK from the package.
+- `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `rom_manager/prompts/rom-manager-conversion-technician.json` served by the SDK from the package.
+- `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `rom_manager/prompts/rom-manager-library-curator.json` served by the SDK from the package.
+- `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `rom_manager/prompts/rom-manager-platform-administrator.json` served by the SDK from the package.
+- `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R011`: MCP `prompts/list` -> `rom_manager/prompts/rom-manager-player-support.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

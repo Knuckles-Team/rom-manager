@@ -44,11 +44,23 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 
 - **FR-001**: Default content. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R001`.
 - **FR-002**: The pack extends only the core ontology. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R002`.
+- **FR-003**: ROM Library Specialist agent. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R006`.
+- **FR-004**: Catalog publisher agent: publish catalog feeds and gamelists for handheld and console front ends. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R007`.
+- **FR-005**: Conversion technician agent: convert and tidy local ROM files safely, naming them by their game codes. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R008`.
+- **FR-006**: Library curator agent. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R009`.
+- **FR-007**: Platform administrator agent: keep RomM healthy: configuration, exclusions and background tasks. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R010`.
+- **FR-008**: Player support agent: help players with saves, states, devices and accounts without losing data. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R011`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R001`.
 - **SC-002**: The served Turtle declares none of the listed core terms. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R002`.
+- **SC-003**: The prompt `librarian_specialist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R006`.
+- **SC-004**: The prompt `rom-manager-catalog-publisher` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R007`.
+- **SC-005**: The prompt `rom-manager-conversion-technician` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R008`.
+- **SC-006**: The prompt `rom-manager-library-curator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R009`.
+- **SC-007**: The prompt `rom-manager-platform-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R010`.
+- **SC-008**: The prompt `rom-manager-player-support` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R011`.
 
 ## Assumptions
 
@@ -61,6 +73,12 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 |---|---|---|---|---|
 | FR-001 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-002 | tests/test_ontology_extends_core.py::test_pack_declares_no_core_term |
+| FR-003 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
+| FR-008 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 
