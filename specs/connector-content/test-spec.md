@@ -11,7 +11,6 @@ Governing spec: [spec.md](spec.md).
 | T-005 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R008` | `tests/test_agent_rows.py` | The prompt `rom-manager-conversion-technician` has exactly one row and the row names only tools the prompt holds. |
 | T-006 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R009` | `tests/test_agent_rows.py` | The prompt `rom-manager-library-curator` has exactly one row and the row names only tools the prompt holds. |
 | T-007 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R010` | `tests/test_agent_rows.py` | The prompt `rom-manager-platform-administrator` has exactly one row and the row names only tools the prompt holds. |
-| T-008 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R011` | `tests/test_agent_rows.py` | The prompt `rom-manager-player-support` has exactly one row and the row names only tools the prompt holds. |
 | T-009 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R012` | `tests/test_connector_declaration.py::test_the_declaration_names_only_what_the_connector_serves` | Test: every named tool and parameter is served. |
 
 ## Negative and boundary cases

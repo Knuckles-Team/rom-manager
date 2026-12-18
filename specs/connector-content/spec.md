@@ -49,7 +49,6 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **FR-005**: Conversion technician agent: convert and tidy local ROM files safely, naming them by their game codes. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R008`.
 - **FR-006**: Library curator agent. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R009`.
 - **FR-007**: Platform administrator agent: keep RomM healthy: configuration, exclusions and background tasks. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R010`.
-- **FR-008**: Player support agent: help players with saves, states, devices and accounts without losing data. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R011`.
 
 ## Success Criteria
 
@@ -60,7 +59,6 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 - **SC-005**: The prompt `rom-manager-conversion-technician` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R008`.
 - **SC-006**: The prompt `rom-manager-library-curator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R009`.
 - **SC-007**: The prompt `rom-manager-platform-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R010`.
-- **SC-008**: The prompt `rom-manager-player-support` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R011`.
 
 ## Assumptions
 
@@ -78,7 +76,6 @@ The fleet operator and the engine rely on this behaviour of ``: its pack adds te
 | FR-005 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R008` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
 | FR-006 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R009` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
 | FR-007 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
-| FR-008 | `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 

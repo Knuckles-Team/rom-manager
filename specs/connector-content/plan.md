@@ -172,7 +172,6 @@ None. The constitution check passed.
 - `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R008`: MCP `prompts/list` -> `rom_manager/prompts/rom-manager-conversion-technician.json` served by the SDK from the package.
 - `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R009`: MCP `prompts/list` -> `rom_manager/prompts/rom-manager-library-curator.json` served by the SDK from the package.
 - `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R010`: MCP `prompts/list` -> `rom_manager/prompts/rom-manager-platform-administrator.json` served by the SDK from the package.
-- `CONN-ROM-MANAGER-CONNECTOR-CONTENT-R011`: MCP `prompts/list` -> `rom_manager/prompts/rom-manager-player-support.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
